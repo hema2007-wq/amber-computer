@@ -1,0 +1,19 @@
+{
+  "approve_send_email": [
+    "engineer",
+    "manager"
+  ],
+  "approve_place_order": [
+    "manager"
+  ],
+  "accept_quote": [
+    "manager"
+  ],
+  "resolve": [
+    "manager"
+  ],
+  "approve_update_log": [
+    "engineer",
+    "manager"
+  ]
+}

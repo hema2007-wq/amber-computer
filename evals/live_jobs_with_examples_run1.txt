@@ -1,0 +1,26 @@
+
+=== switchgear: status=needs_approval calls=2 tokens=5205
+  ! model_reply_rejected step1: place_order needs asked_by
+   step1 place_order {'asked_by': 'Get the 480 V switchgear (SWGR-480V) for Project Alpha ordered from the selected quote Q-12', 'quote_id': 'Q-12'}
+   step2 run_impact {}
+  done when: [{'check': 'order_verified', 'item': 'SWGR-480V'}, {'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {'place_order': 1} ['SWGR-480V']
+  impact: step2 days_late 0 cost {'amount': '0.00', 'currency': 'USD'}
+
+=== submittals: status=needs_approval calls=1 tokens=3807
+   list_submittals list_records {'record_type': 'submittal'}
+   overdue_submittals find_overdue {'date_field': 'due_date', 'from_step': 'list_submittals', 'more_than_days': 7}
+   email_overdue chase_by_email {'asked_by': 'Chase every submittal more than a week late', 'from_step': 'overdue_submittals', 'purpose': 'Overdue Submittal Reminder', 'subject': 'Overdue Submittal {id}'}
+   list_activities list_records {'record_type': 'activity'}
+   risk_compare compare_dates {'date_field': 'due_date', 'from_step': 'list_submittals', 'match_field': 'gates_activity', 'with_date_field': 'planned_start', 'with_match_field': 'id', 'with_step': 'list_activities'}
+  done when: [{'check': 'all_emails_verified', 'item': None}, {'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {'send_email': 2} ['S-11', 'S-12']
+  compare: risk_compare [('S-11', 'ok'), ('S-12', 'ok'), ('S-13', 'ok'), ('S-14', 'ok')]
+
+=== unfamiliar: status=done calls=1 tokens=2762
+   list_po list_records {'record_type': 'purchase_order'}
+   list_act list_records {'record_type': 'activity'}
+   compare_po_act compare_dates {'date_field': 'delivery_date', 'from_step': 'list_po', 'match_field': 'item', 'with_date_field': 'planned_start', 'with_match_field': 'requires', 'with_step': 'list_act'}
+  done when: [{'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {} []
+  compare: compare_po_act [('PO-7', 'at_risk')]

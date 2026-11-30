@@ -1,0 +1,26 @@
+
+=== switchgear: status=needs_approval calls=2 tokens=5095
+  ! model_reply_rejected step2: place_order needs asked_by
+   step1 list_records {'record_type': 'spec'}
+   step2 list_records {'record_type': 'submittal'}
+   step3 place_order {'asked_by': 'Get the 480 V switchgear (SWGR-480V) for Project Alpha ordered from the selected quote Q-12', 'item': 'SWGR-480V', 'quote_id': 'Q-12'}
+  done when: [{'check': 'order_verified', 'item': 'SWGR-480V'}, {'check': 'all_emails_verified', 'item': None}, {'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {'place_order': 1} ['SWGR-480V']
+
+=== submittals: status=needs_approval calls=1 tokens=3803
+   step1 list_records {'record_type': 'submittal'}
+   step2 find_overdue {'date_field': 'due_date', 'from_step': 'step1', 'more_than_days': 7}
+   step3 chase_by_email {'asked_by': 'Chase every submittal more than a week late', 'from_step': 'step2', 'purpose': 'Overdue Submittal Reminder', 'subject': 'Submittal {id} overdue'}
+   step4 list_records {'record_type': 'activity'}
+   step5 check_readiness {'days_field': 'days_needed_after_receipt', 'from_step': 'step1', 'match_field': 'gates_activity', 'with_date_field': 'required_by', 'with_match_field': 'id', 'with_step': 'step4'}
+  done when: [{'check': 'all_emails_verified', 'item': None}, {'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {'send_email': 2} ['S-11', 'S-12']
+  compare: step5 [('S-11', 'cannot_determine'), ('S-12', 'cannot_determine'), ('S-13', 'cannot_determine')]
+
+=== unfamiliar: status=waiting calls=1 tokens=2346
+   step1 list_records {'record_type': 'purchase_order'}
+   step2 list_records {'record_type': 'activity'}
+   step3 compare_dates {'date_field': 'delivery_date', 'from_step': 'step1', 'match_field': 'item', 'with_date_field': 'planned_start', 'with_match_field': 'name', 'with_step': 'step2'}
+  done when: [{'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {} []
+  compare: step3 [('PO-7', 'cannot_determine')]

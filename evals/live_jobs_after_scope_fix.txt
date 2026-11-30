@@ -1,0 +1,12 @@
+=== switchgear: status=needs_approval calls=1 tokens=2568
+   s3 run_impact {}
+  proposed actions (not run): {'place_order': 1} ['SWGR-480V']
+  compare: readiness:submittal [('S-11', 'ok'), ('S-12', 'at_risk'), ('S-13', 'ok')]
+  impact: s3 days_late 0 cost {'amount': '0.00', 'currency': 'USD'}
+=== submittals: status=needs_approval calls=1 tokens=2670
+  proposed actions (not run): {'send_email': 2} ['S-11', 'S-12']
+  compare: readiness:submittal [('S-11', 'ok'), ('S-12', 'at_risk'), ('S-13', 'ok')]
+=== unfamiliar: status=done calls=1 tokens=2340
+   step3 compare_dates {'date_field': 'delivery_date', 'from_step': 'step1', 'match_field': 'item', 'with_date_field': 'planned_start', 'with_match_field': 'requires', 'with_step': 'step2'}
+  proposed actions (not run): {} []
+  compare: step3 [('PO-7', 'at_risk')]

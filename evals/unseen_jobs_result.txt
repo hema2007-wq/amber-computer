@@ -1,0 +1,14 @@
+
+=== impact_only: PASS {'planned': True, 'expected actions': True, 'expected operations used': True}
+  operations: ['list_records', 'list_records', 'compare_dates', 'list_records', 'run_impact'] | actions: {}
+  status: waiting | findings: ['A250 forecast 2027-03-15, required 2027-03-18: 0 days late; delay cost 0.00 USD.']
+  calls: 1 tokens: 3212
+
+=== one_message: FAIL {'planned': True, 'expected actions': False, 'expected operations used': False, 'expected recipients': False}
+  operations: ['list_records', 'chase_by_email'] | actions: {'send_email': 4}
+  draft: quotes@ampere.example | Contact Confirmation for Submittal S-11 | Please confirm who our contact is for submittal S-11.
+  draft: sales@volta.example | Contact Confirmation for Submittal S-12 | Please confirm who our contact is for submittal S-12.
+  draft: sales@volta.example | Contact Confirmation for Submittal S-13 | Please confirm who our contact is for submittal S-13.
+  draft: quotes@ampere.example | Contact Confirmation for Submittal S-14 | Please confirm who our contact is for submittal S-14.
+  status: needs_approval | findings: []
+  calls: 1 tokens: 2262

@@ -1,0 +1,17 @@
+.env
+__pycache__/
+.pytest_cache/
+*.db
+*.db-journal
+*.lock
+.venv/
+passphrases.json
+run/
+demo/output/
+amber-run/
+
+# Local working files, not part of the submission
+.claude/
+_bmad/
+_bmad-output/
+job-log.md

@@ -1,0 +1,16 @@
+1 planned: needs_approval | orders: []
+2 person approves: [('place_order', 'Q-12', '400000.00')]
+3 revised price email read: needs_approval | received: [('Q-31', {'amount': '452000.00', 'currency': 'USD'})] | orders: []
+4 person accepts quote; order re-proposed: needs_approval | orders: []
+5 person approves: [('place_order', 'Q-31', '452000.00')]
+6 placed: done ['verified'] | orders: [('Q-31', '452000.00')]
+7 delivery slips:
+    S-12 is at risk by 13 days.
+    A210 moves to finish 2027-03-16 (8 days later).
+    A230 moves to finish 2027-03-20 (5 days later).
+    A250 moves to finish 2027-03-20 (5 days later).
+    A250 forecast 2027-03-20, required 2027-03-18: 2 days late; delay cost 10000.00 USD.
+    confidence: 0.75 | needs_human: True | reason: sources agree check failed
+    checks: {'every_claim_has_an_existing_source': True, 'all_records_matched': True, 'sources_agree': False, 'data_is_current': True}
+    sources: 8 | orders: [('Q-31', '452000.00')]
+model calls: 3 | tokens: 6904

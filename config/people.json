@@ -1,0 +1,4 @@
+[
+  {"name": "priya.manager", "role": "manager", "limit": {"amount": "500000.00", "currency": "USD"}},
+  {"name": "arun.engineer", "role": "engineer", "limit": null}
+]

@@ -1,0 +1,121 @@
+{
+  "today": "2026-12-01",
+  "vendors": {
+    "VEN-VOLTA": {
+      "name": "Volta Electric Ltd",
+      "email": "sales@volta.example",
+      "aliases": []
+    },
+    "VEN-AMPERE": {
+      "name": "Ampere Switchgear Works",
+      "email": "quotes@ampere.example",
+      "aliases": [
+        "Ampere Works"
+      ]
+    }
+  },
+  "specs": {
+    "SWGR-480V": {
+      "quantity": 1
+    }
+  },
+  "accepted_quotes": [
+    {
+      "quote_id": "Q-12",
+      "vendor_id": "VEN-VOLTA",
+      "item": "SWGR-480V",
+      "quantity": 1,
+      "price": {
+        "amount": "400000.00",
+        "currency": "USD"
+      },
+      "valid_until": "2027-01-31",
+      "delivery_date": "2027-03-01",
+      "terms": "Net 30"
+    }
+  ],
+  "records": {
+    "activity": {
+      "A210": {
+        "name": "Install switchgear",
+        "planned_start": "2027-03-03",
+        "duration_days": 5,
+        "after": [],
+        "requires": [
+          "SWGR-480V"
+        ]
+      },
+      "A230": {
+        "name": "Testing",
+        "planned_start": "2027-03-11",
+        "duration_days": 4,
+        "after": [
+          "A210"
+        ],
+        "requires": []
+      },
+      "A250": {
+        "name": "Energization",
+        "planned_start": "2027-03-15",
+        "duration_days": 0,
+        "after": [
+          "A230"
+        ],
+        "requires": [],
+        "required_by": "2027-03-18"
+      }
+    },
+    "contract": {
+      "C-1": {
+        "daily_delay_cost": {
+          "amount": "5000.00",
+          "currency": "USD"
+        }
+      }
+    },
+    "submittal": {
+      "S-11": {
+        "title": "Cable tray shop drawings",
+        "due_date": "2026-11-10",
+        "status": "open",
+        "vendor_id": "VEN-AMPERE",
+        "gates_activity": "A210",
+        "days_needed_after_receipt": 30
+      },
+      "S-12": {
+        "title": "Switchgear shop drawings",
+        "due_date": "2026-11-18",
+        "status": "open",
+        "vendor_id": "VEN-VOLTA",
+        "gates_activity": "A210",
+        "days_needed_after_receipt": 100
+      },
+      "S-13": {
+        "title": "Relay settings",
+        "due_date": "2026-11-28",
+        "status": "open",
+        "vendor_id": "VEN-VOLTA",
+        "gates_activity": "A230",
+        "days_needed_after_receipt": 21
+      },
+      "S-14": {
+        "title": "Bus duct data sheet",
+        "due_date": "2026-11-01",
+        "status": "received",
+        "vendor_id": "VEN-AMPERE",
+        "gates_activity": "A210",
+        "days_needed_after_receipt": 14
+      }
+    },
+    "purchase_order": {}
+  },
+  "readiness_rules": {
+    "submittal": {
+      "days_field": "days_needed_after_receipt",
+      "link_field": "gates_activity",
+      "target_type": "activity",
+      "target_date_field": "planned_start",
+      "done_status": "received"
+    }
+  }
+}

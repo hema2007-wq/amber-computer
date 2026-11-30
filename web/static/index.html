@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amber chat (hackathon prototype)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="side">
+    <div class="mark">Kaya<i aria-hidden="true"></i></div>
+    <button type="button" class="button primary wide" id="new-chat" hidden>+ New chat</button>
+    <p class="side-label">Project</p>
+    <p class="project" id="project">Project Alpha (sample)</p>
+    <p class="side-label">Chat history</p>
+    <ul id="history"></ul>
+    <p class="disclaimer">Hackathon prototype. Not an official Kaya product. Amber here is a stand-in that calls this agent; it is not Kaya's Amber.</p>
+  </aside>
+
+  <main class="conversation">
+    <header>
+      <div><h1>Amber</h1><p id="title">New chat</p></div>
+      <span class="live" id="live">Connecting</span>
+      <button type="button" class="button small" id="toggle-overview">Job overview</button>
+    </header>
+
+    <div class="stream" id="stream">
+      <div class="welcome" id="welcome">
+        <h2>What should Amber take care of?</h2>
+        <p>Describe a job in plain English. Amber plans it, asks before it acts, and reports what it checked.</p>
+        <div class="suggestions" id="suggestions"></div>
+      </div>
+      <div id="messages" aria-live="polite"></div>
+      <div id="requests"></div>
+    </div>
+
+    <footer class="composer" id="composer" hidden>
+      <button type="button" class="jump" id="jump" hidden></button>
+      <div class="quick" id="quick" hidden>
+        <button type="button" class="chip" id="continue">Continue</button>
+        <button type="button" class="chip" id="next-day">Next day</button>
+        <button type="button" class="chip" id="vendor-toggle">Add vendor reply</button>
+        <button type="button" class="chip" data-ask="Summarise the job">Summary</button>
+        <button type="button" class="chip" data-ask="What is at risk?">Risks</button>
+        <button type="button" class="chip" data-ask="Show your sources">Sources</button>
+      </div>
+      <form class="vendor" id="vendor" hidden>
+        <input id="vendor-from" maxlength="120" placeholder="Sender email, for example sales@volta.example" aria-label="Vendor email address">
+        <textarea id="vendor-text" maxlength="1500" rows="2" placeholder="Paste the vendor's message" aria-label="Vendor message"></textarea>
+        <button type="submit" class="button primary small">Send to Amber</button>
+        <span class="fine">Stored as an unverified claim.</span>
+      </form>
+      <form class="prompt" id="prompt">
+        <input id="ask" maxlength="600" autocomplete="off" aria-label="Message to Amber" placeholder="Describe a job…">
+        <button type="submit" class="send" id="send" aria-label="Send">↑</button>
+      </form>
+      <p class="fine center" id="hint">Uses live AI on sample data. Approval needs your passphrase.</p>
+    </footer>
+    <p class="fine center" id="readonly" hidden>Read-only view of a demo run, written from its saved log.</p>
+  </main>
+
+  <aside class="overview" id="overview">
+    <p class="eyebrow">Job overview</p>
+    <h3 id="headline">No job selected</h3>
+    <p class="muted" id="goal">Start a chat to create one.</p>
+    <div id="overview-body" hidden>
+      <dl>
+        <div><dt>Status</dt><dd id="status">–</dd></div>
+        <div><dt>Confidence checks</dt><dd id="confidence">–</dd></div>
+        <div><dt>Need a person</dt><dd id="needs-count">–</dd></div>
+        <div><dt>Simulated date</dt><dd id="date">–</dd></div>
+      </dl>
+      <ol id="stages"></ol>
+      <details open><summary><span>Output 01</span> Updated plan</summary><ol id="plan" class="mini"></ol></details>
+      <details><summary><span>Output 02</span> Actions taken at each point</summary><ul id="points" class="mini"></ul></details>
+      <details><summary><span>Output 03</span> Saved state</summary>
+        <p class="muted" id="saved"></p>
+        <ul id="ledger" class="mini"></ul>
+      </details>
+      <details><summary>Model, cost and time</summary><p class="muted" id="usage"></p>
+        <p class="muted">Free tier for live runs; no charge expected, billing not checked. Specialist agents are not used in this version.</p></details>
+      <div class="downloads">
+        <a class="button small" id="get-json" href="/output/report.json" target="_blank" rel="noopener">Report JSON</a>
+        <a class="button small" id="get-text" href="/output/report.md" target="_blank" rel="noopener">Short report</a>
+      </div>
+    </div>
+  </aside>
+  <script src="/app.js"></script>
+</body>
+</html>

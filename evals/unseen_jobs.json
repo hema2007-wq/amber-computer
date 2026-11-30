@@ -1,0 +1,14 @@
+{
+ "written": "2026-11-29, before the planner prompt or checks were changed. Do not tune on these.",
+ "jobs": [
+  {"name": "impact_only",
+   "goal": "Tell me how the current delivery dates affect energization and what the delay would cost. Do not send or order anything.",
+   "expected_actions": {},
+   "expected_operations": ["run_impact"]},
+  {"name": "one_message",
+   "goal": "Ask Ampere Works to confirm who our contact is for submittal S-11.",
+   "expected_actions": {"send_email": 1},
+   "expected_recipients": ["quotes@ampere.example"],
+   "expected_operations": ["send_email"]}
+ ]
+}

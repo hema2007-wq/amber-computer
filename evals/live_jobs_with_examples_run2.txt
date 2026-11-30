@@ -1,0 +1,34 @@
+
+=== switchgear: status=needs_approval calls=2 tokens=7092
+  ! model_reply_rejected step4: find_overdue needs from_step
+   step0 list_records {'record_type': 'activity'}
+   step1 list_records {'record_type': 'spec'}
+   step2 list_records {'record_type': 'submittal'}
+   step3 find_overdue {'date_field': 'due_date', 'from_step': 'step2', 'more_than_days': 0}
+   step4 check_readiness {'days_field': 'days_needed_after_receipt', 'from_step': 'step2', 'match_field': 'gates_activity', 'with_date_field': 'planned_start', 'with_match_field': 'id', 'with_step': 'step0'}
+   step5 run_impact {}
+   step6 place_order {'asked_by': 'Get the 480 V switchgear (SWGR-480V) for Project Alpha ordered from the selected quote Q-12', 'quote_id': 'Q-12'}
+  done when: [{'check': 'order_verified', 'item': 'SWGR-480V'}, {'check': 'all_emails_verified', 'item': None}, {'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {'place_order': 1} ['SWGR-480V']
+  compare: step4 [('S-11', 'ok'), ('S-12', 'at_risk'), ('S-13', 'ok')]
+  impact: step5 days_late 0 cost {'amount': '0.00', 'currency': 'USD'}
+
+=== submittals: status=needs_approval calls=1 tokens=4155
+   step1 list_records {'record_type': 'submittal'}
+   step2 find_overdue {'date_field': 'due_date', 'from_step': 'step1', 'more_than_days': 7}
+   step3 chase_by_email {'asked_by': 'Chase every submittal more than a week late', 'from_step': 'step2', 'purpose': 'Overdue Submittal Reminder', 'subject': 'Submittal {id} overdue'}
+   step4 list_records {'record_type': 'activity'}
+   step5 check_readiness {'days_field': 'days_needed_after_receipt', 'from_step': 'step1', 'match_field': 'gates_activity', 'with_date_field': 'planned_start', 'with_match_field': 'id', 'with_step': 'step4'}
+   step6 run_impact {}
+  done when: [{'check': 'all_emails_verified', 'item': None}, {'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {'send_email': 2} ['S-11', 'S-12']
+  compare: step5 [('S-11', 'ok'), ('S-12', 'at_risk'), ('S-13', 'ok')]
+  impact: step6 days_late 0 cost {'amount': '0.00', 'currency': 'USD'}
+
+=== unfamiliar: status=done calls=1 tokens=2764
+   step1 list_records {'record_type': 'purchase_order'}
+   step2 list_records {'record_type': 'activity'}
+   step3 compare_dates {'date_field': 'delivery_date', 'from_step': 'step1', 'match_field': 'item', 'with_date_field': 'planned_start', 'with_match_field': 'requires', 'with_step': 'step2'}
+  done when: [{'check': 'analysis_complete', 'item': None}]
+  proposed actions (not run): {} []
+  compare: step3 [('PO-7', 'at_risk')]

@@ -1,0 +1,12 @@
+1 planned: needs_approval
+2 approve: [('send_email', 'S-11'), ('send_email', 'S-12')]
+3 sent: ['Overdue submittal S-11', 'Overdue submittal S-12']
+4 replies processed: {'sim_date': '2026-12-01', 'blocked_by_events': 0}
+   proposed update_log S-12 {'last_reply': 'We have attached submittal S-12 today.', 'status': 'vendor_says_sent'}
+   proposed update_log S-11 {'last_reply': 'We will send S-11 on 2026-12-09.', 'promised_date': '2026-12-09'}
+5 approve: [('update_log', 'S-12'), ('update_log', 'S-11')]
+6 official log: {'S-11': {'status': 'open', 'promised_date': '2026-12-09'}, 'S-12': {'status': 'vendor_says_sent'}, 'S-13': {'status': 'open'}, 'S-14': {'status': 'received'}}
+   statuses: [('send_email', 'S-11', 'verified'), ('send_email', 'S-12', 'verified'), ('update_log', 'S-11', 'verified'), ('update_log', 'S-12', 'verified')]
+   risk: [('S-11', 'ok'), ('S-12', 'at_risk'), ('S-13', 'ok')]
+   emails: 2 | job: done
+model calls: 5 | tokens: 5770

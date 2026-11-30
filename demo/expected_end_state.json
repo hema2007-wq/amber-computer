@@ -1,0 +1,17 @@
+{
+  "written": "2026-11-29, before the full demo was built or run",
+  "orders": [{"quote_id": "Q-31", "amount": "452000.00"}],
+  "emails_about": ["S-11", "S-12"],
+  "official_log": {
+    "S-11": {"status": "open", "promised_date": "2026-12-09"},
+    "S-12": {"status": "open", "promised_date": null}
+  },
+  "failed_checks": [["update_log", "S-12"]],
+  "days_late": 2,
+  "delay_cost": "10000.00",
+  "open_missing_documents": ["Switchgear installation method statement"],
+  "job_is_done": false,
+  "needs_human": true,
+  "log_must_show": ["on leave", "unanswered", "Approval cancelled", "backup vendor_master.csv",
+                    "found it had already happened", "CHECK FAILED", "Missing document"]
+}

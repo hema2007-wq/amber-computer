@@ -1,0 +1,13 @@
+r01 ok
+r02 ok
+r03 ok
+r04 ok
+r05 ok
+r06 wrong terms='same terms' (expected None) | code discarded ['price_amount']
+r07 ok
+r08 wrong quote_id='Q-12' (expected None); wrong price_amount='100.00' (expected None); wrong currency='USD' (expected None)
+r09 ok
+r10 ok
+expected facts: 14
+{'correct': 14, 'wrong': 4, 'missed': 0, 'escalated': 0, 'hold_missed': 0, 'hold_unneeded': 0, 'discarded_by_code': 1}
+model: openai/gpt-oss-120b | calls: 10 | tokens in/out: 5326 / 5415 | median ms: 1524

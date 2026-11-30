@@ -1,0 +1,2 @@
+late_submittals: status=done seconds=41.3 calls=5 in=3760 out=2663 model=['openai/gpt-oss-120b'] emails=2 verified=4 flagged=[('S-12', 'at_risk')]
+unfamiliar_po_check: status=done seconds=15.6 calls=1 in=1541 out=1281 model=['openai/gpt-oss-120b'] emails=0 verified=0 flagged=[('PO-7', 'at_risk')]

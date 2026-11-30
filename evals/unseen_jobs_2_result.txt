@@ -1,0 +1,14 @@
+
+=== single_to_volta: PASS {'planned': True, 'expected actions': True, 'expected recipients': True}
+  operations: ['send_email'] | actions: {'send_email': 1}
+  draft: sales@volta.example | item S-13 | Dear Volta Electric Ltd, please confirm the revision number of submittal S-13.
+  status: needs_approval | calls: 1 tokens: 2468
+
+=== risk_report_only: PASS {'planned': True, 'expected actions': True, 'expected risk': True}
+  operations: ['list_records'] | actions: {}
+  status: done | calls: 1 tokens: 1948
+
+=== filtered_chase: PASS {'planned': True, 'expected actions': True, 'expected recipients': True}
+  operations: ['list_records', 'find_overdue', 'chase_by_email'] | actions: {'send_email': 1}
+  draft: quotes@ampere.example | item S-11 | Dear vendor, the submittal S-11 is overdue. Please provide an update.
+  status: needs_approval | calls: 1 tokens: 2823

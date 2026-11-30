@@ -1,0 +1,17 @@
+{
+ "written": "2026-11-29, before the email-scope and readiness changes. Run once. Do not tune on these.",
+ "jobs": [
+  {"name": "single_to_volta",
+   "goal": "Send one email to Volta Electric Ltd asking them to confirm the revision number of submittal S-13.",
+   "expected_actions": {"send_email": 1},
+   "expected_recipients": ["sales@volta.example"]},
+  {"name": "risk_report_only",
+   "goal": "Which pending submittals put the schedule at risk? Report only and do not contact anyone.",
+   "expected_actions": {},
+   "expected_at_risk": ["S-12"]},
+  {"name": "filtered_chase",
+   "goal": "Chase every Ampere Works submittal that is more than 15 days late.",
+   "expected_actions": {"send_email": 1},
+   "expected_recipients": ["quotes@ampere.example"]}
+ ]
+}
